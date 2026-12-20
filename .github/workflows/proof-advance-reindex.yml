@@ -1,0 +1,38 @@
+name: proof-advance-reindex
+on:
+  push:
+    branches: [proof/brain-advance-reindex]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Fixed branch, advance suite
+        run: bun test test/gbrain-source-worktree-advance.test.ts --timeout 60000
+      - name: Fixed branch, wireup suite
+        run: bun test test/gstack-gbrain-source-wireup.test.ts --timeout 60000
+      - name: Discrimination, main's wireup with the new tests
+        run: |
+          git fetch --no-tags https://github.com/garrytan/gstack.git 2b1d8424a
+          git checkout 2b1d8424a -- bin/gstack-gbrain-source-wireup
+          set +e
+          bun test test/gbrain-source-worktree-advance.test.ts --timeout 60000 > base.log 2>&1
+          set -e
+          cat base.log
+          n=$(grep -c "(fail) --advance-only re-indexes" base.log || true)
+          other=$(grep "(fail)" base.log | grep -vc "re-indexes" || true)
+          echo "re-index failures on main: $n, other failures: $other"
+          test "$n" = "5" && test "$other" = "0"
