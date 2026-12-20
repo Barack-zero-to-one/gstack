@@ -26,8 +26,8 @@ jobs:
         run: bun test test/gstack-gbrain-source-wireup.test.ts --timeout 60000
       - name: Discrimination, main's wireup with the new tests
         run: |
-          git fetch --no-tags https://github.com/garrytan/gstack.git 2b1d8424a
-          git checkout 2b1d8424a -- bin/gstack-gbrain-source-wireup
+          git fetch --no-tags https://github.com/garrytan/gstack.git 2b1d8424aa1de6517af94a8dcc86b915be820658
+          git checkout 2b1d8424aa1de6517af94a8dcc86b915be820658 -- bin/gstack-gbrain-source-wireup
           set +e
           bun test test/gbrain-source-worktree-advance.test.ts --timeout 60000 > base.log 2>&1
           set -e
