@@ -7,7 +7,8 @@ name: Brain Roundtrip E2E
 # with network egress blocked; it exits 0 whenever the measurement completes,
 # so a red job means a harness error or an isolation-guard violation, never
 # missing memory. The result is in the job summary and the per-OS artifact.
-# Manual only: it builds gbrain from source and takes several minutes per OS.
+# Manual or proof-branch only: it builds gbrain from source and takes several
+# minutes per OS.
 on:
   # Also runs on pushes to the proof branch, since a fork can only dispatch
   # workflows that exist on its default branch.
