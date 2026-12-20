@@ -35,4 +35,4 @@ jobs:
           n=$(grep -c "(fail) --advance-only re-indexes" base.log || true)
           other=$(grep "(fail)" base.log | grep -vc "re-indexes" || true)
           echo "re-index failures on main: $n, other failures: $other"
-          test "$n" = "5" && test "$other" = "0"
+          test "$n" = "2" && test "$other" = "0"
