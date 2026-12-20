@@ -9,6 +9,11 @@ name: Brain Roundtrip E2E
 # missing memory. The result is in the job summary and the per-OS artifact.
 # Manual only: it builds gbrain from source and takes several minutes per OS.
 on:
+  # Also runs on pushes to the proof branch, since a fork can only dispatch
+  # workflows that exist on its default branch.
+  push:
+    branches: [proof/brain-roundtrip-e2e]
+    paths: [scripts/brain-roundtrip-e2e.sh, .github/workflows/brain-roundtrip-e2e.yml]
   workflow_dispatch:
     inputs:
       gbrain_ref:
@@ -51,7 +56,7 @@ jobs:
       - name: Build gbrain from source
         shell: bash
         env:
-          GBRAIN_REF: ${{ inputs.gbrain_ref }}
+          GBRAIN_REF: ${{ inputs.gbrain_ref || 'master' }}
           BUN_CONFIG_HTTP_IDLE_TIMEOUT: '30'
         run: |
           set -euo pipefail
